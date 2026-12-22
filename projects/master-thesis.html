@@ -23,6 +23,7 @@
     .thesis-survey-grid h3{font-size:1.05rem;line-height:1.45;margin:0 0 10px}
     .thesis-survey-grid p{font-size:.93rem;margin:8px 0}
     .thesis-survey-grid .thesis-figure{margin-top:14px}
+    .thesis-puzzle-examples h3 span{display:block;margin-top:4px;font-size:.92rem;font-weight:500}
     .thesis-steps{display:grid;gap:12px;padding-left:1.45em}
     .thesis-finding{padding:16px 20px;background:#f0f8f5;border-left:3px solid #439683;border-radius:0 8px 8px 0}
     .thesis-finding p{margin:.4em 0}
@@ -93,7 +94,6 @@
       <h1>Historical Reconstruction and Experience in Multidimensional Spacetime</h1>
       <p class="project-cn" lang="zh-CN">多维时空中的历史重现与体验——基于混合现实游戏化应用的建成遗产空间叙事与价值阐释研究</p>
       <p>A study on spatial narratives and value interpretation of built heritage through mixed-reality gamification.</p>
-      <div class="paper-links"><a href="https://www.bilibili.com/video/BV16tScz2EZR/" target="_blank" rel="noopener noreferrer">Watch on Bilibili · 在 B站观看 ↗</a><a href="#historical-research">Historical research ↓</a><a href="#game-storyboards">Explore the game storyboards ↓</a></div>
       <div id="project-video" class="thesis-video-player">
         <iframe
           src="https://player.bilibili.com/player.html?aid=117824223774050&amp;bvid=BV16tScz2EZR&amp;cid=44644174476&amp;p=1&amp;autoplay=0&amp;danmaku=0&amp;poster=1"
@@ -115,9 +115,11 @@
     </section>
     <section id="research-question">
       <div class="thesis-kicker">RESEARCH QUESTION · 研究问题</div>
-      <h2>How can visitors experience history where it happened?</h2>
-      <p>At Quanzhou Confucian Temple, the buildings that survive today tell only part of the story. Earlier layouts, teaching practices and rituals are harder to grasp through signs and static displays. This thesis asks how an on-site mixed-reality game could make those historical layers understandable while keeping the physical site at the centre of the visit.</p>
-      <p lang="zh-CN">研究以泉州府文庙为例，探讨如何让访客在真实遗产空间中理解不同时期的格局、礼制与文教活动，以及这些变化背后的复合遗产价值。</p>
+      <h2>How can MR games support heritage interpretation?</h2>
+      <p>This thesis investigates the design, implementation and interpretive effects of on-site mixed-reality games for built heritage. Using Quanzhou Confucian Temple as a case study, it develops and evaluates a gamified MR application that connects historical narratives and reconstructed scenes with visitors’ movement and interaction in the physical site.</p>
+      <p>The research asks how heritage values can be translated into spatial narratives, game tasks and interactions between physical and virtual elements, and how these can be implemented in a complex heritage environment. It also examines how the resulting experience affects visitors’ engagement and understanding of heritage values, including its advantages and limitations compared with a conventional visit.</p>
+      <p lang="zh-CN">本研究以遗产地现场的 MR 游戏化体验及其设计与实现方法为研究对象，选择泉州府文庙作为实证案例，设计、开发并评估一款结合真实遗产空间、历史叙事、虚拟复原与交互任务的 MR 应用。</p>
+      <p lang="zh-CN">研究围绕两个核心问题展开，一是如何将多元遗产价值转译为空间叙事、游戏任务与虚实交互，并在复杂遗产环境中实现；二是这种 MR 游戏化体验如何影响游客与市民的实地参与和价值理解，相较常规参观具有哪些优势与局限。</p>
     </section>
     <section id="historical-research">
       <div class="thesis-kicker">HISTORICAL RESEARCH · 历史沿革与复合价值</div>
@@ -188,6 +190,26 @@
         <a href="/assets/images/projects/master-thesis/master-thesis-spacetime-puzzle.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-spacetime-puzzle.jpg" width="1330" height="667" alt="Spacetime puzzle combining reconstructed buildings, ritual scenes and historical layers of Quanzhou Confucian Temple"></a>
         <figcaption class="thesis-caption">The spacetime puzzle brings historical layers together through collectible pieces <span lang="zh-CN">｜时空拼图 · 作者自绘</span></figcaption>
       </figure>
+      <div class="thesis-survey-grid thesis-puzzle-examples">
+        <article>
+          <h3>A visual index in the backpack <span lang="zh-CN">背包中的拼图索引</span></h3>
+          <p>Opening the backpack brings up the puzzle, with collected fragments shown in colour alongside the still-grey portions. This visual index helps players relate individual encounters to the wider temple complex and see their progress across the experience.</p>
+          <p lang="zh-CN">打开背包即可查看时空拼图，已收集的彩色拼片与尚未完成的灰色区域共同构成游览索引。玩家可以随时回看进度，将分散的场景与故事放回文庙的整体空间中理解。</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-puzzle-backpack.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-puzzle-backpack.jpg" width="2200" height="1238" alt="The backpack puzzle interface displayed at the heritage site, with collected fragments in colour and missing portions in grey"></a>
+            <figcaption class="thesis-caption">Opening the backpack to consult the puzzle <span lang="zh-CN">｜打开背包，查看拼图索引与收集进度 · 实机画面</span></figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>A reward for completing a level <span lang="zh-CN">关卡完成后的拼片奖励</span></h3>
+          <p>Completing a level triggers a puzzle fragment in the visitor’s field of view as immediate feedback. Collecting these fragments connects the reward for each local task with the gradual assembly of the temple’s broader historical narrative.</p>
+          <p lang="zh-CN">完成关卡后，拼图碎片在现场视野中出现，作为任务成功的即时反馈。收集拼片把单个地点的互动成果与整体拼图联系起来，引导玩家在完成任务的同时，将各处的历史线索重新串联起来。</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-puzzle-reward.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-puzzle-reward.jpg" width="1920" height="1080" alt="A translucent puzzle fragment appearing above the temple walkway as feedback after completing a game level"></a>
+            <figcaption class="thesis-caption">A puzzle fragment appears after level completion <span lang="zh-CN">｜关卡成功后的拼图碎片奖励 · 实机画面</span></figcaption>
+          </figure>
+        </article>
+      </div>
       <div class="thesis-route-map">
         <figure class="thesis-figure">
           <a href="/assets/images/projects/master-thesis/master-thesis-level-map.jpg" data-thesis-image><img loading="lazy" src="/assets/images/projects/master-thesis/master-thesis-level-map.jpg" width="1337" height="1837" alt="Site map locating the game’s routes, interaction points and virtual reconstructions"></a>
