@@ -18,6 +18,11 @@
     .thesis-figure a{display:block;border:1px solid #dde5e4;border-radius:10px;overflow:hidden;background:#f5f8f7;cursor:zoom-in}
     .thesis-figure img{display:block;width:100%;height:auto}
     .thesis-figures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:start}
+    .thesis-survey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;margin-top:24px;align-items:start}
+    .thesis-survey-grid article{min-width:0}
+    .thesis-survey-grid h3{font-size:1.05rem;line-height:1.45;margin:0 0 10px}
+    .thesis-survey-grid p{font-size:.93rem;margin:8px 0}
+    .thesis-survey-grid .thesis-figure{margin-top:14px}
     .thesis-steps{display:grid;gap:12px;padding-left:1.45em}
     .thesis-finding{padding:16px 20px;background:#f0f8f5;border-left:3px solid #439683;border-radius:0 8px 8px 0}
     .thesis-finding p{margin:.4em 0}
@@ -32,7 +37,7 @@
     .thesis-viewer .previous{left:4px;top:46%}
     .thesis-viewer .next{right:4px;top:46%}
     .thesis-viewer .count{position:absolute;left:16px;top:16px;font-size:.8rem}
-    @media(max-width:600px){.thesis-figures{grid-template-columns:1fr}.thesis-viewer{padding-inline:40px}.thesis-viewer img{height:60dvh}}
+    @media(max-width:600px){.thesis-figures,.thesis-survey-grid{grid-template-columns:1fr}.thesis-viewer{padding-inline:40px}.thesis-viewer img{height:60dvh}}
       .thesis-route-map{max-width:560px;margin-inline:auto}
     .thesis-storyboard{padding-block:22px;border-top:1px solid #dce5e3}
     .thesis-storyboard h3{margin:0 0 8px;font-size:1.08rem}
@@ -53,7 +58,7 @@
       <h1>Historical Reconstruction and Experience in Multidimensional Spacetime</h1>
       <p class="project-cn" lang="zh-CN">多维时空中的历史重现与体验——基于混合现实游戏化应用的建成遗产空间叙事与价值阐释研究</p>
       <p>A study on spatial narratives and value interpretation of built heritage through mixed-reality gamification.</p>
-      <div class="paper-links"><a href="https://www.bilibili.com/video/BV16tScz2EZR/" target="_blank" rel="noopener noreferrer">Watch on Bilibili · 在 B站观看 ↗</a><a href="#game-storyboards">Explore the game storyboards ↓</a></div>
+      <div class="paper-links"><a href="https://www.bilibili.com/video/BV16tScz2EZR/" target="_blank" rel="noopener noreferrer">Watch on Bilibili · 在 B站观看 ↗</a><a href="#historical-research">Historical research ↓</a><a href="#game-storyboards">Explore the game storyboards ↓</a></div>
       <div id="project-video" class="thesis-video-player">
         <iframe
           src="https://player.bilibili.com/player.html?aid=117824223774050&amp;bvid=BV16tScz2EZR&amp;cid=44644174476&amp;p=1&amp;autoplay=0&amp;danmaku=0&amp;poster=1"
@@ -79,11 +84,67 @@
       <p>At Quanzhou Confucian Temple, the buildings that survive today tell only part of the story. Earlier layouts, teaching practices and rituals are harder to grasp through signs and static displays. This thesis asks how an on-site mixed-reality game could make those historical layers understandable while keeping the physical site at the centre of the visit.</p>
       <p lang="zh-CN">研究以泉州府文庙为例，探讨如何让访客在真实遗产空间中理解不同时期的格局、礼制与文教活动，以及这些变化背后的复合遗产价值。</p>
     </section>
+    <section id="historical-research">
+      <div class="thesis-kicker">HISTORICAL RESEARCH · 历史沿革与复合价值</div>
+      <h2>Reading the temple across time and space</h2>
+      <p>The historical study traces changes in the temple’s location, buildings and uses, connecting them with Confucian ritual, education and Quanzhou’s urban development. It considers how historical, artistic and technical values are expressed through relationships between the city, the temple and school precincts, individual buildings, inscriptions and ritual objects.</p>
+      <ol class="thesis-steps">
+        <li><strong>Site selection and the formation of the complex.</strong> From its Tang and Song origins through the establishment of its ritual layout, the temple’s development reveals how Confucian worship and education were organised spatially.</li>
+        <li><strong>Expansion and local connections.</strong> Ming and Qing additions, including commemorative shrines, plaques and ritual furnishings, connect the complex with local figures, regional exchange and changing social practices.</li>
+        <li><strong>Disruption, reuse and conservation.</strong> Modern educational change, conflict and urban construction altered the complex. Later conservation and cultural activities gave it a renewed role as both a heritage site and a public space.</li>
+      </ol>
+      <p lang="zh-CN">历史研究从唐宋选址变迁、礼制格局确立、明清祭祀空间拓展，追溯至近现代文教功能转型、空间重构与遗产保护。图 3-9 将这些时间层次与城市、组群、建筑、构件和礼器等空间尺度联系起来，分析物质载体、功能活动、社会语境与营建力量如何共同形成府文庙的复合价值。</p>
+      <figure class="thesis-figure">
+        <a href="/assets/images/projects/master-thesis/master-thesis-compound-values.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-compound-values.jpg" width="1338" height="1099" alt="Compound heritage values of Quanzhou Confucian Temple, relating historical change and spatial scales to physical fabric, activities, social context and the people shaping the complex"></a>
+        <figcaption class="thesis-caption">Compound heritage values across time and space <span lang="zh-CN">｜泉州府文庙跨越时空的复合价值图解 · 图 3-9 · 作者自绘</span></figcaption>
+      </figure>
+    </section>
+    <section id="site-survey">
+      <div class="thesis-kicker">SITE SURVEY · 现场调研</div>
+      <h2>Connecting historical evidence with the site today</h2>
+      <p>Before designing the game, fieldwork documented surviving buildings and inscriptions, current uses, public activities and access restrictions. This established which historical traces visitors can still encounter, which relationships have become difficult to read, and where an MR experience could take place alongside everyday use.</p>
+      <p lang="zh-CN">前期现场踏勘将历史研究与当下场地逐一对应，记录物质遗存、碑刻位置、建筑使用、人群活动和开放区域，为叙事内容、现实线索及游戏路线的选择提供依据。</p>
+      <div class="thesis-survey-grid">
+        <article>
+          <h3>Surviving fabric and current uses <span lang="zh-CN">· 物质遗存与功能使用</span></h3>
+          <p>The survey compared surviving buildings and relocated components with the earlier complex, while mapping exhibitions, offices, reading spaces and closed areas. The remaining fabric preserves important features, but no longer fully conveys the former relationship between worship, education and the commemoration of local figures.</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-site-functions.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-site-functions.jpg" width="2200" height="2225" alt="Field photographs and site maps documenting surviving buildings, exhibitions, current functions and landscape areas"></a>
+            <figcaption class="thesis-caption">Existing buildings and uses <span lang="zh-CN">｜现存实体遗产及功能类型 · 作者自绘与现场摄影</span></figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Inscriptions as historical clues <span lang="zh-CN">· 碑刻与历史线索</span></h3>
+          <p>Inscriptions record rebuilding, management rules and the meanings of particular places. Mapping their current and former locations revealed how moving an object can separate its historical account from the space it describes, providing a basis for reconnecting these relationships in the game.</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-site-inscriptions.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-site-inscriptions.jpg" width="2200" height="1631" alt="Photographs of stone inscriptions with a site map comparing their current and former locations"></a>
+            <figcaption class="thesis-caption">Inscriptions and their spatial relationships <span lang="zh-CN">｜碑刻内容与空间分布 · 作者自绘与现场摄影</span></figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Heritage in everyday urban life <span lang="zh-CN">· 市民活动与日常生活</span></h3>
+          <p>Observations recorded organised cultural events alongside exercise, play, informal trading and resting under trees. The temple and its square function as shared urban spaces, so the game’s route and interaction points needed to respond to existing patterns of public activity.</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-site-activities.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-site-activities.jpg" width="2200" height="1238" alt="Photographs and a spatial distribution map of cultural events and everyday public activities at Quanzhou Confucian Temple"></a>
+            <figcaption class="thesis-caption">Public activities and their distribution <span lang="zh-CN">｜市民活动类型及空间分布 · 作者自绘与现场摄影</span></figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Access and interpretation gaps <span lang="zh-CN">· 开放管理与阐释问题</span></h3>
+          <p>Closed gates, barriers and restricted spaces interrupt former ritual routes. Existing panels, exhibitions and audio guides explain individual features, but offer limited connections across the site’s historical layers. These findings informed the reconstruction of missing elements and the organisation of a connected spatial narrative.</p>
+          <figure class="thesis-figure">
+            <a href="/assets/images/projects/master-thesis/master-thesis-site-access.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-site-access.jpg" width="2200" height="1248" alt="Field photographs of closed gates and barriers alongside a map of accessible and restricted areas"></a>
+            <figcaption class="thesis-caption">Access conditions observed during fieldwork <span lang="zh-CN">｜遗产管理与开放区域 · 作者自绘与现场摄影</span></figcaption>
+          </figure>
+        </article>
+      </div>
+      <p lang="zh-CN">调研发现，构件迁移、建筑缺失与开放管理使原有礼仪流线和空间关系难以被完整感知；现有导览又多聚焦单体建筑。因此，后续 MR 设计围绕真实遗存组织历史线索，通过虚拟复原与具身交互串联分散的空间和故事，同时考虑市民日常活动与实际通行条件。</p>
+    </section>
     <section>
       <div class="thesis-kicker">DESIGN METHOD · 设计方法</div>
       <h2>Turning historical evidence into a spacetime puzzle</h2>
       <ol class="thesis-steps">
-        <li><strong>Read the site.</strong> Review comparable heritage games, trace the temple’s historical development, and examine the relationship between the surviving buildings and how visitors experience them today.</li>
+        <li><strong>Select the evidence.</strong> Draw on the historical analysis and site survey to identify buildings, inscriptions, ritual practices and spatial changes that visitors can explore through the game.</li>
         <li><strong>Write the route.</strong> Connect episodes such as changes in site selection, rituals in the central complex, the layout of commemorative shrines, and the disruption and repair of ritual spaces to places visitors can explore.</li>
         <li><strong>Make each episode playable.</strong> In <span lang="zh-CN">「时空巡礼·万象遗章」</span>, players follow clues, manipulate reconstructed elements and encounter historical characters and ritual scenes. Completing tasks earns puzzle pieces that help connect separate episodes into a longer history.</li>
       </ol>
