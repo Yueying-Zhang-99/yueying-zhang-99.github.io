@@ -26,6 +26,25 @@
     .thesis-steps{display:grid;gap:12px;padding-left:1.45em}
     .thesis-finding{padding:16px 20px;background:#f0f8f5;border-left:3px solid #439683;border-radius:0 8px 8px 0}
     .thesis-finding p{margin:.4em 0}
+    .thesis-publication-note{margin-top:22px;padding:14px 18px;border:1px solid #dce5e3;border-radius:8px;background:#fafcfc;font-size:.9rem}
+    .thesis-publication-note p{margin:0}
+    .thesis-publication-note p+p{margin-top:8px}
+    .thesis-detail [id]{scroll-margin-top:calc(var(--thesis-nav-height,70px) + 20px)}
+    .thesis-toc{width:min(var(--content-width),calc(100% - 24px));margin:20px auto 0;font-size:.82rem;line-height:1.5}
+    .thesis-toc details{border:1px solid #dce5e3;border-radius:8px;padding:12px 14px;background:#fff}
+    .thesis-toc summary{font-weight:600;color:#216c70;cursor:pointer}
+    .thesis-toc-links{display:grid;gap:4px;margin-top:12px}
+    .thesis-toc a{display:block;padding:7px 10px;border-left:2px solid #e1e7e5;text-decoration:none;color:#5a6564}
+    .thesis-toc a span{display:block;font-size:.75rem;color:#74817e}
+    .thesis-toc a:hover,.thesis-toc a[aria-current="location"]{border-color:#398f84;color:#17685f;background:#f0f7f4}
+    .thesis-toc a:focus-visible,.thesis-toc summary:focus-visible{outline:2px solid #398f84;outline-offset:3px}
+    @media(min-width:1280px){
+      .thesis-toc{position:fixed;top:calc(var(--thesis-nav-height,70px) + 32px);left:calc(50% - 612px);width:190px;margin:0;max-height:calc(100dvh - var(--thesis-nav-height,70px) - 60px);overflow:auto}
+      .thesis-toc details{padding:0;border:0;background:transparent}
+      .thesis-toc summary{list-style:none;pointer-events:none}
+      .thesis-toc summary::-webkit-details-marker{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .thesis-viewer{width:min(1080px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:54px 46px 18px;border:0;border-radius:12px;background:#121919;color:#fff;margin:auto;overflow:auto}
     .thesis-viewer::backdrop{background:#000c}
     .thesis-viewer figure{margin:0;text-align:center}
@@ -52,8 +71,24 @@
     <a class="brand" href="../index.html">ZHANG YUEYING</a>
     <div class="nav-links"><a href="../projects.html">← Projects</a><a href="../publications.html">Publications</a></div>
   </div></nav>
+  <aside class="thesis-toc" aria-label="Project contents">
+    <details open>
+      <summary>On this page · 目录</summary>
+      <div class="thesis-toc-links" role="navigation" aria-label="Project sections">
+        <a href="#overview">Overview <span lang="zh-CN">项目概览</span></a>
+        <a href="#research-question">Research question <span lang="zh-CN">研究问题</span></a>
+        <a href="#historical-research">History &amp; values <span lang="zh-CN">历史与价值</span></a>
+        <a href="#site-survey">Site survey <span lang="zh-CN">现场调研</span></a>
+        <a href="#design-method">Design method <span lang="zh-CN">设计方法</span></a>
+        <a href="#game-storyboards">Game storyboards <span lang="zh-CN">关卡分镜</span></a>
+        <a href="#prototype">Prototype <span lang="zh-CN">原型开发</span></a>
+        <a href="#field-study">Field study <span lang="zh-CN">实地测试</span></a>
+        <a href="#design-workflow">Workflow <span lang="zh-CN">方法框架</span></a>
+      </div>
+    </details>
+  </aside>
   <main class="shell project-detail thesis-detail">
-    <header class="project-hero thesis-hero">
+    <header id="overview" class="project-hero thesis-hero">
       <span>Master Thesis · 2022–2025</span>
       <h1>Historical Reconstruction and Experience in Multidimensional Spacetime</h1>
       <p class="project-cn" lang="zh-CN">多维时空中的历史重现与体验——基于混合现实游戏化应用的建成遗产空间叙事与价值阐释研究</p>
@@ -78,7 +113,7 @@
       <div><b>Supervisor</b><span>ZHUGE Jing</span></div>
       <div><b>Case study</b><span>Quanzhou Confucian Temple</span></div>
     </section>
-    <section>
+    <section id="research-question">
       <div class="thesis-kicker">RESEARCH QUESTION · 研究问题</div>
       <h2>How can visitors experience history where it happened?</h2>
       <p>At Quanzhou Confucian Temple, the buildings that survive today tell only part of the story. Earlier layouts, teaching practices and rituals are harder to grasp through signs and static displays. This thesis asks how an on-site mixed-reality game could make those historical layers understandable while keeping the physical site at the centre of the visit.</p>
@@ -140,7 +175,7 @@
       </div>
       <p lang="zh-CN">调研发现，构件迁移、建筑缺失与开放管理使原有礼仪流线和空间关系难以被完整感知；现有导览又多聚焦单体建筑。因此，后续 MR 设计围绕真实遗存组织历史线索，通过虚拟复原与具身交互串联分散的空间和故事，同时考虑市民日常活动与实际通行条件。</p>
     </section>
-    <section>
+    <section id="design-method">
       <div class="thesis-kicker">DESIGN METHOD · 设计方法</div>
       <h2>Turning historical evidence into a spacetime puzzle</h2>
       <ol class="thesis-steps">
@@ -248,13 +283,13 @@
 </figure>
       </article>
     </section>
-    <section>
+    <section id="prototype">
       <div class="thesis-kicker">PROTOTYPE · 原型开发</div>
       <h2>Aligning the virtual scenes with the real temple</h2>
       <p>After testing mobile AR, the project developed a headset prototype in Unity for Meta Quest 3S. Instead of relying on a single anchor for the whole complex, the prototype divided the site into zones and used spatial anchors to align virtual content within each area. This avoided installing equipment on the historic fabric. A skip option let visitors continue when tracking drift made an interaction unreachable.</p>
       <p lang="zh-CN">原型采用 Unity 与 Meta Quest 3S，以分区扫描和空间锚点完成虚实配准；在不接触建筑本体的前提下，将虚拟复原场景与现场对应。现场光线、遮挡与高度偏移仍会影响定位稳定性。</p>
     </section>
-    <section>
+    <section id="field-study">
       <div class="thesis-kicker">FIELD STUDY · 实地测试</div>
       <h2>What changed in the visit?</h2>
       <p>The MR group included 20 participants: ten local residents and ten visitors. The study combined experience ratings, movement traces and a history quiz. A comparison group answered the same quiz after a conventional visit, allowing the thesis to compare how the two visits supported factual recall, interpretation and evaluative judgement.</p>
@@ -263,12 +298,20 @@
       </div>
       <p>The movement traces helped show where participants stopped and explored. The quiz results suggest that the prototype supported historical understanding at this site, particularly for visitors with less prior familiarity. The study’s small sample, single site and short-term assessment limit what can be inferred about other settings or long-term learning.</p>
       <p lang="zh-CN">研究结合体验量表、时空轨迹与历史问答，比较常规参观与 MR 体验。结果显示，MR 组在历史知识和建筑文化解读方面表现更好，外地游客与本地市民的差距有所缩小；结论仍需在更多场地和更大样本中检验。</p>
+      <aside class="thesis-publication-note" aria-label="Publication status">
+        <p>Further analyses of these data are currently under review for journal publication. This section will be updated with the published findings and article links once the papers are formally published.</p>
+        <p lang="zh-CN">基于这部分数据的进一步分析目前正在期刊审稿中。相关文章正式发表后，将在此补充研究结果与论文链接。</p>
+      </aside>
     </section>
-    <section>
+    <section id="design-workflow">
       <div class="thesis-kicker">CONTRIBUTION · 研究贡献</div>
       <h2>A workflow for designing on-site heritage experiences</h2>
-      <p>The thesis connects historical analysis, spatial storytelling, prototype development and field evaluation. Its design approach starts with what a particular place can tell visitors, then chooses the game tasks and digital reconstructions that let them discover that story on site.</p>
-      <p lang="zh-CN">论文总结了一条从遗产价值分析、游戏化转译到混合现实开发与实地验证的方法，为其他建成遗产地的在地数字阐释提供参考。</p>
+      <p>The framework brings together four stages, from identifying heritage interpretation content and designing game themes and scenes to producing digital assets and selecting technologies for implementation. Historical research and fieldwork inform the narrative, route and interaction tasks. The types of content and the site’s physical conditions then guide the choice of media, devices and registration methods, connecting architectural knowledge with the development process.</p>
+      <p lang="zh-CN">论文将应用设计与技术开发归纳为四个相互衔接的阶段，即价值阐释内容确定、游戏主题与场景设计、虚拟素材制作，以及技术选型与应用开发。历史研究与现场调查共同确定叙事、路线和交互内容，再根据现实空间特征、素材类型与虚实交互需求选择设备及配准方式，形成从建筑学研究到数字体验开发的方法框架。</p>
+      <figure class="thesis-figure">
+        <a href="/assets/images/projects/master-thesis/master-thesis-design-workflow.jpg" data-thesis-image><img loading="lazy" decoding="async" src="/assets/images/projects/master-thesis/master-thesis-design-workflow.jpg" width="1337" height="801" alt="Four-stage framework linking heritage research and fieldwork to game design, digital asset production, technology selection and application development"></a>
+        <figcaption class="thesis-caption">Application design and technical development framework <span lang="zh-CN">｜应用设计与技术开发框架 · 作者自绘</span></figcaption>
+      </figure>
     </section>
   </main>
   <footer><div class="shell footer-inner"><span>© Yueying Zhang</span><a class="footer-home" href="../index.html">ZHANG YUEYING</a></div></footer>
@@ -280,6 +323,42 @@
     <button class="next" type="button" aria-label="Next figure">›</button>
   </dialog>
   <script>
+    (() => {
+      const toc = document.querySelector('.thesis-toc');
+      const details = toc.querySelector('details');
+      const summary = toc.querySelector('summary');
+      const links = [...toc.querySelectorAll('a')];
+      const targets = links.map(link => document.querySelector(link.getAttribute('href')));
+      const navigation = document.querySelector('body > nav');
+      const wide = matchMedia('(min-width:1280px)');
+      function adapt() {
+        details.open = wide.matches;
+        summary.tabIndex = wide.matches ? -1 : 0;
+      }
+      function highlight() {
+        const threshold = navigation.getBoundingClientRect().height + 48;
+        let current = 0;
+        targets.forEach((target, i) => { if (target.getBoundingClientRect().top <= threshold) current = i; });
+        links.forEach((link, i) => {
+          if (i === current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      let queued = false;
+      addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { highlight(); queued = false; });
+      }, {passive:true});
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--thesis-nav-height', navigation.getBoundingClientRect().height + 'px');
+        highlight();
+      }).observe(navigation);
+      wide.addEventListener('change', adapt);
+      links.forEach(link => link.addEventListener('click', () => { if (!wide.matches) details.open = false; }));
+      adapt();
+      highlight();
+    })();
     (() => {
       const items = [...document.querySelectorAll('[data-thesis-image]')];
       const viewer = document.querySelector('.thesis-viewer');
