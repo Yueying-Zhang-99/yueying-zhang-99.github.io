@@ -1,0 +1,16 @@
+.thesis-detail [id]{scroll-margin-top:calc(var(--thesis-nav-height,70px) + 20px)}
+.thesis-toc{width:min(var(--content-width),calc(100% - 24px));margin:20px auto 0;font-size:.82rem;line-height:1.5}
+.thesis-toc details{border:1px solid #dce5e3;border-radius:8px;padding:12px 14px;background:#fff}
+.thesis-toc summary{font-weight:600;color:#216c70;cursor:pointer}
+.thesis-toc-links{display:grid;gap:4px;margin-top:12px}
+.thesis-toc a{display:block;padding:7px 10px;border-left:2px solid #e1e7e5;text-decoration:none;color:#5a6564}
+.thesis-toc a span{display:block;font-size:.75rem;color:#74817e}
+.thesis-toc a:hover,.thesis-toc a[aria-current="location"]{border-color:#398f84;color:#17685f;background:#f0f7f4}
+.thesis-toc a:focus-visible,.thesis-toc summary:focus-visible{outline:2px solid #398f84;outline-offset:3px}
+@media(min-width:1280px){
+ .thesis-toc{position:fixed;top:calc(var(--thesis-nav-height,70px) + 32px);left:calc(50% - 612px);width:190px;margin:0;max-height:calc(100dvh - var(--thesis-nav-height,70px) - 60px);overflow:auto}
+ .thesis-toc details{padding:0;border:0;background:transparent}
+ .thesis-toc summary{list-style:none;pointer-events:none}
+ .thesis-toc summary::-webkit-details-marker{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
