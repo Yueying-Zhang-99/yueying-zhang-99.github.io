@@ -29,6 +29,20 @@
     .thesis-publication-note{margin-top:22px;padding:14px 18px;border:1px solid #dce5e3;border-radius:8px;background:#fafcfc;font-size:.9rem}
     .thesis-publication-note p{margin:0}
     .thesis-publication-note p+p{margin-top:8px}
+    .thesis-table-wrap{overflow-x:auto;margin:20px 0;border:1px solid #dce5e3;border-radius:9px}
+    .thesis-table-wrap:focus-visible{outline:2px solid #398f84;outline-offset:3px}
+    .thesis-tech-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.82rem;line-height:1.5}
+    .thesis-tech-table caption{padding:14px 16px;text-align:left;font-weight:600;color:#216c70;background:#f6faf8}
+    .thesis-tech-table th,.thesis-tech-table td{padding:12px 10px;border-top:1px solid #e1e7e5;text-align:left;vertical-align:top}
+    .thesis-tech-table thead th{font-weight:600;background:#f6faf8}
+    .thesis-tech-table thead th:last-child{min-width:90px}
+    .thesis-tech-table th[scope="row"]{width:150px;font-weight:600}
+    .thesis-tech-table td:nth-child(2){width:220px}
+    .thesis-tech-table th:nth-child(n+3),.thesis-tech-table td:nth-child(n+3){text-align:center}
+    .thesis-tech-table [lang="zh-CN"]{display:block;margin-top:4px;font-size:.75rem;font-weight:400;color:#667470}
+    .thesis-tech-source{font-size:.82rem;color:#667470}
+    .thesis-table-scroll-hint{display:none}
+    @media(max-width:800px){.thesis-table-scroll-hint{display:block;margin-top:8px;font-size:.75rem;font-weight:400;color:#667470}}
     .thesis-detail [id]{scroll-margin-top:calc(var(--thesis-nav-height,70px) + 20px)}
     .thesis-toc{width:min(var(--content-width),calc(100% - 24px));margin:20px auto 0;font-size:.82rem;line-height:1.5}
     .thesis-toc details{border:1px solid #dce5e3;border-radius:8px;padding:12px 14px;background:#fff}
@@ -286,6 +300,57 @@
     <section id="prototype">
       <div class="thesis-kicker">PROTOTYPE · 原型开发</div>
       <h2>Aligning the virtual scenes with the real temple</h2>
+      <p>The thesis compared spatial registration approaches to assess the preparation required, tracking precision, environmental adaptability and stability. The qualitative ratings below reproduce that comparison and informed the selection of the prototype’s positioning approach.</p>
+      <div class="thesis-table-wrap" role="region" aria-label="Spatial registration technology comparison" tabindex="0">
+        <table class="thesis-tech-table">
+          <caption>Spatial registration approaches <span lang="zh-CN">注册配准技术功能对照</span><span class="thesis-table-scroll-hint">Swipe to compare · 左右滑动查看 →</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Approach <span lang="zh-CN">技术分类</span></th>
+              <th scope="col">Positioning basis <span lang="zh-CN">定位方式</span></th>
+              <th scope="col">Preparation effort <span lang="zh-CN">准备工作量</span></th>
+              <th scope="col">Tracking precision <span lang="zh-CN">追踪精度</span></th>
+              <th scope="col">Environmental adaptability <span lang="zh-CN">环境适应性</span></th>
+              <th scope="col">Stability <span lang="zh-CN">环境稳定性</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Marker-based <span lang="zh-CN">基于标记</span></th>
+              <td>Predefined images or QR codes <span lang="zh-CN">预定义图像或二维码</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+              <td>Medium <span lang="zh-CN">中</span></td>
+              <td>Low <span lang="zh-CN">低</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Natural-feature tracking <span lang="zh-CN">自然特征视觉追踪</span></th>
+              <td>Environmental planes and textures <span lang="zh-CN">环境平面、纹理等自然特征</span></td>
+              <td>Low <span lang="zh-CN">低</span></td>
+              <td>Medium <span lang="zh-CN">中</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+            </tr>
+            <tr>
+              <th scope="row">GPS-based <span lang="zh-CN">基于 GPS</span></th>
+              <td>Satellite coordinates for coarse positioning <span lang="zh-CN">卫星坐标粗略定位</span></td>
+              <td>Very low <span lang="zh-CN">极低</span></td>
+              <td>Low <span lang="zh-CN">低</span></td>
+              <td>Very low <span lang="zh-CN">极低</span></td>
+              <td>Low <span lang="zh-CN">低</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Multi-sensor SLAM <span lang="zh-CN">多传感器融合 SLAM</span></th>
+              <td>Visual positioning, IMU and LiDAR for real-time mapping and tracking <span lang="zh-CN">融合视觉定位、IMU 与 LiDAR 进行实时建图与追踪</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+              <td>Very high <span lang="zh-CN">极高</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+              <td>High <span lang="zh-CN">高</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="thesis-tech-source" lang="zh-CN">据论文表 4-3 整理，保留原表中的定性比较。</p>
       <p>After testing mobile AR, the project developed a headset prototype in Unity for Meta Quest 3S. Instead of relying on a single anchor for the whole complex, the prototype divided the site into zones and used spatial anchors to align virtual content within each area. This avoided installing equipment on the historic fabric. A skip option let visitors continue when tracking drift made an interaction unreachable.</p>
       <p lang="zh-CN">原型采用 Unity 与 Meta Quest 3S，以分区扫描和空间锚点完成虚实配准；在不接触建筑本体的前提下，将虚拟复原场景与现场对应。现场光线、遮挡与高度偏移仍会影响定位稳定性。</p>
     </section>
