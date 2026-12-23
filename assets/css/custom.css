@@ -263,4 +263,6 @@ body.lightbox-open{overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){.project-index-cover.master-thesis-cover{--project-cover:url("/assets/images/projects/master-thesis/master-thesis-panbridge-hands-cover.jpg")!important}}
 
-@media(prefers-reduced-motion:reduce){.project-index-cover.urban-ar-cover{--project-cover:url("/assets/images/projects/jiangsu-ar/urban-ar-portal-cover.jpg")!important}}
+@media(prefers-reduced-motion:reduce){.project-index-cover.urban-ar-cover{--project-cover:url("/assets/images/projects/jiangsu-ar/urban-ar-district-cover.jpg")!important}}
+
+.project-index-card.urban-ar-project{grid-template-columns:minmax(0,1fr) 300px}.project-index-cover.urban-ar-cover{padding:0;min-height:0;aspect-ratio:480/228;align-self:center}@media(max-width:700px){.project-index-card.urban-ar-project{grid-template-columns:1fr}}
