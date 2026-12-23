@@ -260,3 +260,5 @@ body.lightbox-open{overflow:hidden}
 .gallery-item > span{background:rgba(76,76,76,.82);color:#fff}
 
 .paper-cover-gif{background-size:cover;background-position:center;background-repeat:no-repeat}
+
+@media(prefers-reduced-motion:reduce){.project-index-cover.master-thesis-cover{--project-cover:url("/assets/images/projects/master-thesis/master-thesis-field-cover.jpg")!important}}
