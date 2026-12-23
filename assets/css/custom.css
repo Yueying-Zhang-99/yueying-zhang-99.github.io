@@ -261,6 +261,6 @@ body.lightbox-open{overflow:hidden}
 
 .paper-cover-gif{background-size:cover;background-position:center;background-repeat:no-repeat}
 
-@media(prefers-reduced-motion:reduce){.project-index-cover.master-thesis-cover{--project-cover:url("/assets/images/projects/master-thesis/master-thesis-panbridge-overview-cover.jpg")!important}}
+@media(prefers-reduced-motion:reduce){.project-index-cover.master-thesis-cover{--project-cover:url("/assets/images/projects/master-thesis/master-thesis-panbridge-stable-cover.jpg")!important}}
 
-@media(prefers-reduced-motion:reduce){.project-index-cover.urban-ar-cover{--project-cover:url("/assets/images/projects/jiangsu-ar/urban-ar-district-cover.jpg")!important}}
+@media(prefers-reduced-motion:reduce){.project-index-cover.urban-ar-cover{--project-cover:url("/assets/images/projects/jiangsu-ar/urban-ar-stable-cover.jpg")!important}}
