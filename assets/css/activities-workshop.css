@@ -10,6 +10,7 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 .activity-card h3{margin:10px 0 4px;font-size:24px;line-height:1.3;letter-spacing:-.02em}
 .workshop-subtitle{margin:0 0 8px;color:#495355;font-size:14px;line-height:1.5}
 .activity-place{margin:0 0 12px;color:#727c7c;font-size:12px}
+.activity-role{color:#26777b;font-weight:600}
 .workshop-description{margin:0;color:#495355;font-size:13px;line-height:1.75;max-width:470px}
 .workshop-links{display:inline-flex;align-items:center;gap:12px;margin-left:auto}
 .activity-meta time{white-space:nowrap}
