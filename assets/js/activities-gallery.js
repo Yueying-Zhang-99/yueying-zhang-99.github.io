@@ -39,7 +39,6 @@
       document.body.style.overflow = 'hidden';
     }
     photos.forEach((photo, i) => photo.addEventListener('click', () => open(i)));
-    element.querySelector('.gallery-open').addEventListener('click', () => open(0));
   });
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
   viewer.querySelector('.viewer-prev').addEventListener('click', () => activeGallery.select(activeGallery.index - 1, true));

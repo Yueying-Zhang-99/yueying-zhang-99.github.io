@@ -10,7 +10,8 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 .workshop-subtitle{margin:0 0 8px;color:#495355;font-size:14px;line-height:1.5}
 .activity-place{margin:0 0 12px;color:#727c7c;font-size:12px}
 .workshop-description{margin:0;color:#495355;font-size:13px;line-height:1.75;max-width:470px}
-.workshop-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.workshop-links{display:inline-flex;align-items:center;gap:12px;margin-left:auto}
+.activity-meta time{white-space:nowrap}
 .workshop-resource{display:inline-flex;align-items:center;gap:6px;color:#286b6e;text-decoration:none;font-size:11px;line-height:1.4}
 .workshop-resource svg{width:15px;height:15px;flex:none}
 .workshop-resource:hover{text-decoration:underline}
@@ -23,10 +24,7 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .15s}
 .gallery-photo.preview-city img{object-position:center 38%}
 .gallery-photo:hover img{opacity:.85}
-.gallery-open{display:flex;align-items:center;gap:7px;width:100%;margin:10px 0 0;padding:0;border:0;background:transparent;color:#286b6e;font:inherit;font-size:11px;cursor:pointer;text-align:left}
-.gallery-count{margin-left:auto;color:#7a8583}
-.gallery-open:hover{text-decoration:underline}
-.workshop-resource:focus-visible,.gallery-photo:focus-visible,.gallery-open:focus-visible{outline:2px solid #176d74;outline-offset:3px}
+.workshop-resource:focus-visible,.gallery-photo:focus-visible{outline:2px solid #176d74;outline-offset:3px}
 .gallery-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:50px 64px 30px;border:0;background:#101817f5;color:white;box-sizing:border-box}
 .gallery-viewer:not([open]){display:none}.gallery-viewer[open]{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:16px}.gallery-viewer::backdrop{background:#101817}
 .gallery-viewer figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;min-height:0;margin:0;pointer-events:none}
@@ -39,6 +37,7 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 @media(max-width:700px){
   main.shell{width:calc(100% - 32px)}
   .activity-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 0}
+  .activity-meta time{order:3;flex-basis:100%}
   .activity-card h3{font-size:22px}.workshop-description{max-width:none}
   .gallery-preview{grid-template-rows:90px 90px}
   .gallery-viewer{padding:54px 8px 24px}.gallery-viewer[open]{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}
