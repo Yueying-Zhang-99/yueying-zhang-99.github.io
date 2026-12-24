@@ -26,6 +26,10 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 .gallery-photo.preview-city img{object-position:center 38%}
 .gallery-photo:hover img{opacity:.85}
 .gallery-preview-four{grid-template-columns:1fr 1fr}
+.gallery-preview-two{grid-template-columns:1fr 1fr}
+.gallery-preview-two .gallery-photo{grid-row:span 2}
+.realms-polyu img{object-position:center 72%}
+.realms-bupt img{object-position:45% bottom}
 .nyush-presentation img{object-position:left bottom}
 .nyush-discussion img{object-position:center 38%}
 .nyush-group img{object-position:center 65%}
