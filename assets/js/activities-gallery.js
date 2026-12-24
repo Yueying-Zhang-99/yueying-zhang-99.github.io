@@ -20,52 +20,26 @@
     const photo = activeGallery.photos[activeGallery.index];
     viewerImage.src = photo.dataset.src;
     viewerImage.alt = photo.querySelector('img').alt;
-    viewerCaption.textContent = `${String(activeGallery.index + 1).padStart(2, '0')} / ${String(activeGallery.photos.length).padStart(2, '0')} · ${photo.dataset.caption}`;
+    viewerCaption.textContent = `${String(activeGallery.index + 1).padStart(2, '0')} / ${String(activeGallery.photos.length).padStart(2, '0')} 路 ${photo.dataset.caption}`;
   };
   document.querySelectorAll('[data-gallery]').forEach(element => {
-    const photos = [...element.querySelectorAll('.gallery-thumb')];
+    const photos = [...element.querySelectorAll('.gallery-photo')];
     if (!photos.length) return;
-    const feature = element.querySelector('.gallery-feature');
-    const featureImage = feature.querySelector('img');
     const gallery = { photos, index: 0, select };
-    function select(next, reveal = false) {
+    function select(next) {
       gallery.index = (next + photos.length) % photos.length;
-      const photo = photos[gallery.index];
-      featureImage.src = photo.dataset.src;
-      featureImage.alt = photo.querySelector('img').alt;
-      featureImage.removeAttribute('width');
-      featureImage.removeAttribute('height');
-      feature.setAttribute('aria-label', `Enlarge photo: ${photo.dataset.caption}`);
-      element.querySelector('.gallery-caption p').textContent = photo.dataset.caption;
-      element.querySelector('.gallery-counter').textContent = `${String(gallery.index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
-      photos.forEach((item, i) => {
-        item.classList.toggle('is-current', i === gallery.index);
-        item.setAttribute('aria-pressed', String(i === gallery.index));
-      });
-      if (reveal) {
-        const rail = element.querySelector('.gallery-thumbnails');
-        const left = photo.offsetLeft - rail.offsetLeft;
-        if (left < rail.scrollLeft) rail.scrollLeft = left;
-        else if (left + photo.offsetWidth > rail.scrollLeft + rail.clientWidth) rail.scrollLeft = left + photo.offsetWidth - rail.clientWidth;
-      }
       if (viewer.open && activeGallery === gallery) syncViewer();
     }
-    photos.forEach((photo, i) => photo.addEventListener('click', () => select(i)));
-    element.querySelector('.gallery-prev').addEventListener('click', () => select(gallery.index - 1, true));
-    element.querySelector('.gallery-next').addEventListener('click', () => select(gallery.index + 1, true));
-    element.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      select(gallery.index + (event.key === 'ArrowRight' ? 1 : -1), true);
-      if (event.target.classList.contains('gallery-thumb')) photos[gallery.index].focus({ preventScroll: true });
-    });
-    feature.addEventListener('click', () => {
+    function open(index) {
+      gallery.index = index;
       activeGallery = gallery;
       syncViewer();
       previousOverflow = document.body.style.overflow;
       viewer.showModal();
       document.body.style.overflow = 'hidden';
-    });
+    }
+    photos.forEach((photo, i) => photo.addEventListener('click', () => open(i)));
+    element.querySelector('.gallery-open').addEventListener('click', () => open(0));
   });
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
   viewer.querySelector('.viewer-prev').addEventListener('click', () => activeGallery.select(activeGallery.index - 1, true));
