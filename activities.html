@@ -8,62 +8,8 @@
   <link rel="icon" type="image/png" href="/favicon-portrait-transparent.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/custom.css">
-  <style>
-    .activity-filter-panel{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px;padding:14px;border:1px solid #e1e6e6;border-radius:12px;background:#fbfcfc}
-    .activity-filter-panel button{padding:7px 14px;border:1px solid #b8c6c7;border-radius:999px;background:#fff;color:#344244;font:inherit;font-size:12px;cursor:pointer}
-    .activity-filter-panel button:hover{border-color:#5faeb4;background:#f0f9f9}
-    .activity-filter-panel button.active{border-color:#207b82;background:#207b82;color:#fff}
-    .activity-timeline{position:relative;margin:0 0 64px;padding-left:34px}
-    .activity-timeline:before{position:absolute;top:8px;bottom:10px;left:8px;width:2px;background:linear-gradient(#69c5c8,#dce9e9);content:""}
-    .activity-year{position:relative;margin:0 0 32px}
-    .activity-year>h2{margin:0 0 14px;font-size:23px}
-    .activity-year>h2:before{position:absolute;top:8px;left:-31px;width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:#4eb4b9;box-shadow:0 0 0 1px #79c8cb;content:""}
-    .activity-list{display:grid;gap:14px}
-    .activity-card{overflow:hidden;border:1px solid #d9dfe0;border-radius:14px;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
-    .activity-card:hover{border-color:#9fcfbd;box-shadow:0 8px 22px rgba(34,94,71,.08)}
-    .activity-card[hidden],.activity-year[hidden]{display:none!important}
-    .activity-copy{padding:20px 22px 16px}
-    .activity-meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:#62686b;font-size:12px}
-    .activity-type{padding:3px 8px;border:1px solid #aad5d8;border-radius:999px;background:#e7f6f7;color:#176d74;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    .activity-type.competition{border-color:#e5c878;background:#fff7dc;color:#795d12}
-    .activity-card h3{margin:10px 0 7px;font-size:19px;line-height:1.4}
-    .activity-place{margin:0 0 10px;color:#536164;font-size:13px}
-    .activity-copy>p:last-child{margin-bottom:0;color:#343b3d;font-size:14px;line-height:1.7}
-    .activity-gallery{position:relative;padding:0 22px 18px}
-    .activity-gallery h4{margin:0 0 9px;color:#687174;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-    .activity-photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 0 8px}
-    .activity-photo{position:relative;flex:0 0 min(250px,72vw);height:165px;overflow:hidden;border:0;border-radius:9px;background:#eef3f3;cursor:zoom-in;scroll-snap-align:start}
-    .activity-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
-    .activity-photo:hover img{transform:scale(1.035)}
-    .activity-photo span{position:absolute;right:8px;bottom:8px;left:8px;width:max-content;max-width:calc(100% - 16px);padding:4px 8px;border-radius:5px;background:rgba(45,45,45,.72);color:#fff;font-size:11px;text-align:left}
-    .activity-empty-gallery{display:flex;min-height:76px;align-items:center;padding:14px;border:1px dashed #cbd6d7;border-radius:9px;background:#fafcfc;color:#687174;font-size:12px}
-    .activity-empty{display:none;margin:0 0 60px;padding:16px;border-left:3px solid #8abfc2;background:#f3f9f9;color:#536164;font-size:13px}
-    .activity-empty.visible{display:block}
-    .activity-lightbox[hidden]{display:none}
-    .activity-lightbox{position:fixed;inset:0;z-index:110;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px;padding:24px;background:rgba(8,12,14,.92)}
-    .activity-lightbox figure{max-width:min(1100px,100%);max-height:90vh;margin:auto;text-align:center}
-    .activity-lightbox img{display:block;max-width:100%;max-height:80vh;margin:auto;border-radius:8px;object-fit:contain}
-    .activity-lightbox figcaption{margin-top:10px;color:#fff;font-size:13px}
-    .activity-lightbox button{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
-    .activity-lightbox .close{position:absolute;top:18px;right:22px;border:0;background:transparent;font-size:32px}
-    @media(max-width:600px){.activity-timeline{padding-left:25px}.activity-year>h2:before{left:-22px}.activity-copy{padding:17px}.activity-gallery{padding:0 17px 15px}.activity-lightbox{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px;padding:12px 4px}.activity-lightbox button{width:34px;height:34px;font-size:22px}}
-    /* An image-led journal for activities. */
-    .activity-timeline{padding-left:0}
-    .activity-timeline:before,.activity-year>h2:before{display:none}
-    .activity-year>h2{font-size:13px;letter-spacing:.12em;color:#829093;margin:0 0 16px}
-    .activity-card{display:flex;flex-direction:column;border:0;border-radius:18px;background:#f7faf9;box-shadow:0 8px 32px rgba(37,71,64,.08)}
-    .activity-gallery{order:-1;padding:0}
-    .activity-gallery h4{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
-    .activity-photos{gap:4px;padding:0 0 5px}
-    .activity-photo{flex:0 0 70%;height:320px;border-radius:0}
-    .activity-photo span{opacity:0;transition:opacity .2s}
-    .activity-photo:hover span,.activity-photo:focus-visible span{opacity:1}
-    .activity-copy{padding:26px 30px 30px}
-    .activity-card h3{font-size:24px}
-    .activity-filter-panel{background:transparent;border:0;padding:0;margin:22px 0 36px}
-    @media(max-width:600px){.activity-timeline{padding-left:0}.activity-photo{flex-basis:85%;height:220px}.activity-copy{padding:21px}.activity-card h3{font-size:20px}}
-  </style>
-  <link rel="stylesheet" href="assets/css/activities-gallery.css?v=20261104-strip">
+
+  <link rel="stylesheet" href="assets/css/activities-workshop.css?v=20261221-workshop">
 </head>
 <body>
   <div class="color-strip"></div>
@@ -85,48 +31,51 @@
         <div class="activity-list">
           <article class="activity-card" id="ecaade2026-workshop" data-activity-type="workshop">
             <div class="activity-copy">
-              <div class="activity-meta"><span class="activity-type">Workshop</span><time datetime="2026-09-07">7–11 September 2026</time><a class="activity-research-link" href="publications.html#haci-paper">Related paper and research details ↗</a></div>
-              <h3>Human–AI Collaborative Interpretation with Generative Video</h3>
+              <div class="activity-meta"><span class="activity-type">Workshop 04</span><time datetime="2026-09-08">8 September 2026 · Afternoon</time></div>
+              <h3>After the Tide</h3>
+              <p class="workshop-subtitle">Tracing Heritage through AI and XR: Generative Narratives, Spatial Evidence, and Immersive Public Engagement</p>
               <p class="activity-place">eCAADe 2026 · Lübeck, Germany</p>
-              <p>A hands-on HACI workshop exploring how visitors can animate activities in Chinese classical paintings with spatially constrained image-to-video generation, and interpret the relationship between heritage spaces and cultural practices.</p>
-            </div>
-            <div class="activity-gallery" data-gallery>
-              <h4>Photo Gallery</h4>
-              <div class="activity-photos">
-                <button class="activity-photo" type="button" data-src="assets/images/publications/haci-workshop-demo.jpg" data-caption="Workshop demonstration at eCAADe 2026"><img src="assets/images/publications/haci-workshop-demo.jpg" alt="Participant using a mobile device during the HACI workshop"><span>Workshop demonstration</span></button>
-                <button class="activity-photo" type="button" data-src="assets/images/publications/haci-onsite-demo.jpg" data-caption="On-site interpretation with a heritage painting and mobile device"><img src="assets/images/publications/haci-onsite-demo.jpg" alt="Mobile device used to explore a heritage painting on site"><span>On-site experience</span></button>
+              <div class="workshop-description">
+                <p>How can a painting become a place to explore? This hands-on workshop brought together AI, AR and VR to examine the stories held in heritage spaces. Participants explored Chinese paintings through an AR programme, considering how figures, activities and spatial relationships can inform new interpretations.</p>
+                <p>A second strand connected historical imagery with spatial investigation through a VR prototype inspired by Hong Kong’s Tai O fishing village. Using Meta Quest 3, participants could compare clues and explore connections between cultural identity and spatial memory.</p>
+              </div>
+              <p class="workshop-team">Workshop providers: Xi Chen, Yueying Zhang &amp; Sky Lo Tian Tian<br>The Hong Kong Polytechnic University</p>
+              <div class="workshop-links">
+                <a class="workshop-resource" href="publications.html#haci-paper" aria-label="Related HACI paper and research details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg><span>Related paper</span></a>
+                <a class="workshop-resource" href="https://ecaade2026.eu/workshop-04/" target="_blank" rel="noopener noreferrer" aria-label="Official workshop programme (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 11h16m-12 4h3m2 0h3"/></svg><span>Workshop programme</span><span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <section class="activity-gallery" data-gallery aria-label="eCAADe 2026 workshop photo gallery">
+              <div class="gallery-heading"><h4>Workshop moments</h4><span>8 photographs</span></div>
+              <div class="gallery-stage">
+                <button class="gallery-feature" type="button" aria-label="Enlarge photo: Opening the workshop" aria-haspopup="dialog"><img src="assets/images/activities/ecaade-2026/01-opening.jpg" alt="Two workshop hosts beside the After the Tide title slide" width="1707" height="1280"><span class="gallery-enlarge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button>
+                <button class="gallery-step gallery-prev" type="button" aria-label="Previous photo">‹</button>
+                <button class="gallery-step gallery-next" type="button" aria-label="Next photo">›</button>
+              </div>
+              <div class="gallery-caption" aria-live="polite" aria-atomic="true"><span class="gallery-counter">01 / 08</span><p>Opening the workshop</p></div>
+              <div class="gallery-thumbnails" aria-label="Choose a workshop photograph">
+                <button class="gallery-thumb is-current" type="button" aria-label="View photo 1: Opening the workshop" aria-pressed="true" data-src="assets/images/activities/ecaade-2026/01-opening.jpg" data-caption="Opening the workshop"><img src="assets/images/activities/ecaade-2026/01-opening-thumb.jpg" alt="Two workshop hosts beside the After the Tide title slide" width="120" height="80" loading="lazy"><span>01</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 2: When paintings reawaken" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/02-presentation.jpg" data-caption="When paintings reawaken"><img src="assets/images/activities/ecaade-2026/02-presentation-thumb.jpg" alt="Presentation on historical reconstruction, spatial narratives and MR gamification" width="120" height="80" loading="lazy"><span>02</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 3: Sharing ideas with the room" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/03-classroom.jpg" data-caption="Sharing ideas with the room"><img src="assets/images/activities/ecaade-2026/03-classroom-thumb.jpg" alt="A presenter introducing the AR programme to workshop participants" width="120" height="80" loading="lazy"><span>03</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 4: Looking closer at the paintings" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/04-painting.jpg" data-caption="Looking closer at the paintings"><img src="assets/images/activities/ecaade-2026/04-painting-thumb.jpg" alt="A participant using a phone beside a display of Chinese garden paintings" width="120" height="80" loading="lazy"><span>04</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 5: Exploring together" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/05-discussion.jpg" data-caption="Exploring together"><img src="assets/images/activities/ecaade-2026/05-discussion-thumb.jpg" alt="A facilitator and participants discussing the mobile experience around a laptop" width="120" height="80" loading="lazy"><span>05</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 6: Heritage through a mobile lens" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/06-ar-detail.jpg" data-caption="Heritage through a mobile lens"><img src="assets/images/activities/ecaade-2026/06-ar-detail-thumb.jpg" alt="Close-up of participants trying the painting-based mobile AR experience" width="120" height="80" loading="lazy"><span>06</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 7: Introducing the research behind the workshop" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/07-introduction.jpg" data-caption="Introducing the research behind the workshop"><img src="assets/images/activities/ecaade-2026/07-introduction-thumb.jpg" alt="Two hosts presenting the workshop team and research context" width="120" height="80" loading="lazy"><span>07</span></button>
+                <button class="gallery-thumb" type="button" aria-label="View photo 8: A moment in Lübeck" aria-pressed="false" data-src="assets/images/activities/ecaade-2026/08-lubeck.jpg" data-caption="A moment in Lübeck"><img src="assets/images/activities/ecaade-2026/08-lubeck-thumb.jpg" alt="Historic brick architecture in Lübeck beneath an evening sky" width="120" height="80" loading="lazy"><span>08</span></button>
+              </div>
+            </section>
           </article>
         </div>
       </section>
     </div>
   </main>
   <footer><div class="shell footer-inner"><span>© Yueying Zhang</span><a class="footer-home" href="index.html">ZHANG YUEYING</a></div></footer>
-  <div class="activity-lightbox" id="activity-lightbox" hidden aria-modal="true" role="dialog" aria-label="Activity photo viewer"><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous photo">‹</button><figure><img src="" alt=""><figcaption></figcaption></figure><button class="next" type="button" aria-label="Next photo">›</button></div>
-  <script>
-    (()=>{
-      const filters=[...document.querySelectorAll('[data-activity-filter]')];
-      const cards=[...document.querySelectorAll('.activity-card')];
-      const years=[...document.querySelectorAll('.activity-year')];
-      const empty=document.getElementById('activity-empty');
-      filters.forEach(button=>button.addEventListener('click',()=>{
-        const type=button.dataset.activityFilter;
-        filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-        cards.forEach(card=>card.hidden=type!=='all'&&card.dataset.activityType!==type);
-        years.forEach(year=>year.hidden=!year.querySelector('.activity-card:not([hidden])'));
-        empty.classList.toggle('visible',!cards.some(card=>!card.hidden));
-      }));
-      const viewer=document.getElementById('activity-lightbox'),image=viewer.querySelector('img'),caption=viewer.querySelector('figcaption');
-      let photos=[],index=0;
-      const show=(next)=>{index=(next+photos.length)%photos.length;const photo=photos[index];image.src=photo.dataset.src;image.alt=photo.querySelector('img').alt;caption.textContent=photo.dataset.caption||'';};
-      document.querySelectorAll('.activity-photos').forEach(gallery=>gallery.querySelectorAll('.activity-photo').forEach((photo,i,list)=>photo.addEventListener('click',()=>{photos=[...list];show(i);viewer.hidden=false;document.body.style.overflow='hidden';viewer.querySelector('.close').focus();})));
-      viewer.querySelector('.close').addEventListener('click',()=>{viewer.hidden=true;image.src='';document.body.style.overflow='';});
-      viewer.querySelector('.prev').addEventListener('click',()=>show(index-1));
-      viewer.querySelector('.next').addEventListener('click',()=>show(index+1));
-      viewer.addEventListener('click',event=>{if(event.target===viewer){viewer.querySelector('.close').click();}});
-      document.addEventListener('keydown',event=>{if(viewer.hidden)return;if(event.key==='Escape')viewer.querySelector('.close').click();if(event.key==='ArrowLeft')show(index-1);if(event.key==='ArrowRight')show(index+1);});
-    })();
-  </script>
+  <dialog class="gallery-viewer" id="activity-lightbox" aria-label="Workshop photo viewer">
+    <button class="viewer-close" type="button" aria-label="Close photo viewer" autofocus>×</button>
+    <button class="viewer-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="viewer-next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+  <script src="assets/js/activities-gallery.js?v=20261221-workshop" defer></script>
 </body>
 </html>

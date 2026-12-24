@@ -1,0 +1,56 @@
+main.shell{width:min(1080px,calc(100% - 40px))}
+.activity-filter-panel,.activity-year>h2{display:none}
+.activity-timeline{margin-bottom:64px}.activity-year{margin:0;padding:0;border:0}.activity-list{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.activity-card{display:block;min-width:0;background:transparent}.activity-card[hidden],.activity-year[hidden]{display:none!important}
+.activity-copy{max-width:900px}
+.activity-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:#62686b;font-size:12px}
+.activity-type{padding:4px 9px;border:1px solid #b9d9d9;border-radius:5px;background:#f0f7f6;color:#176d74;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.activity-card h3{font-size:34px;line-height:1.2;letter-spacing:-.025em;margin:18px 0 10px}
+.workshop-subtitle{max-width:790px;margin:0 0 12px;color:#343f40;font-size:18px;line-height:1.55}
+.activity-place{margin:0 0 24px;color:#687174;font-size:13px}
+.workshop-description{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.workshop-description p{margin:0;color:#495355;font-size:14px;line-height:1.8}
+.workshop-team{margin:20px 0 0;color:#687174;font-size:12px;line-height:1.8}
+.workshop-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.workshop-resource{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #d7e2e0;border-radius:6px;color:#286b6e;background:#fff;text-decoration:none;font-size:12px;line-height:1.4;transition:background .15s,border-color .15s}
+.workshop-resource svg{width:17px;height:17px;flex:none}
+.workshop-resource:hover{background:#f1f7f6;border-color:#82b3b2;text-decoration:none}
+.activity-gallery{position:relative;min-width:0;margin-top:38px;padding:0;border:0}
+.gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.activity-gallery h4{margin:0;color:#344546;font-size:13px;font-weight:600;letter-spacing:.03em}
+.gallery-heading>span{font-size:11px;color:#788483}
+.gallery-stage{position:relative;overflow:hidden;border-radius:8px;background:#f0f2ef}
+.gallery-feature{position:relative;display:block;width:100%;height:480px;padding:0;border:0;background:transparent;cursor:zoom-in}
+.gallery-feature>img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-enlarge{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:32px;height:32px;border-radius:5px;background:rgba(255,255,255,.9);color:#344546}
+.gallery-enlarge svg{width:17px;height:17px}
+.gallery-step{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0 0 3px;border:1px solid #ffffffe6;border-radius:50%;background:#ffffffeb;color:#344546;font:28px/1 Georgia,serif;cursor:pointer;box-shadow:0 1px 6px #00000012}
+.gallery-step:hover{background:#fff;color:#176d74}.gallery-prev{left:14px}.gallery-next{right:14px}
+.gallery-caption{display:flex;align-items:baseline;gap:16px;min-height:42px;padding:13px 0 10px;color:#495355}
+.gallery-counter{flex:none;color:#7b8785;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.gallery-caption p{margin:0;font-size:13px;line-height:1.5}
+.gallery-thumbnails{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;padding:3px}
+.gallery-thumb{position:relative;display:block;min-width:0;aspect-ratio:3/2;overflow:hidden;padding:0;border:0;border-radius:4px;background:#edf1ef;cursor:pointer;opacity:.66;transition:opacity .15s}
+.gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery-thumb span{position:absolute;bottom:4px;left:5px;color:#fff;font-size:10px;line-height:1;text-shadow:0 1px 4px #000;background:#0006;padding:3px;border-radius:2px}
+.gallery-thumb:hover,.gallery-thumb.is-current{opacity:1}.gallery-thumb.is-current{outline:2px solid #347e7c;outline-offset:2px}
+.workshop-resource:focus-visible,.gallery-feature:focus-visible,.gallery-step:focus-visible,.gallery-thumb:focus-visible{outline:2px solid #176d74;outline-offset:3px}
+.gallery-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:50px 64px 30px;border:0;background:#101817f5;color:white;box-sizing:border-box}
+.gallery-viewer:not([open]){display:none}.gallery-viewer[open]{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:16px}.gallery-viewer::backdrop{background:#101817}
+.gallery-viewer figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;min-height:0;margin:0;pointer-events:none}
+.gallery-viewer img{display:block;max-width:100%;max-height:calc(100dvh - 135px);width:auto;height:auto;object-fit:contain;pointer-events:auto}
+.gallery-viewer figcaption{margin-top:16px;color:#e6ecea;font-size:13px;text-align:center;line-height:1.5;pointer-events:auto}
+.gallery-viewer button{display:grid;place-items:center;width:38px;height:38px;padding:0 0 3px;border:1px solid #ffffff66;border-radius:50%;background:transparent;color:white;font:28px/1 Georgia,serif;cursor:pointer}
+.gallery-viewer button:hover{background:#ffffff1a}.gallery-viewer button:focus-visible{outline:2px solid #b0e1d8;outline-offset:4px}
+.gallery-viewer .viewer-close{position:absolute;right:24px;top:16px;border:0;font-size:32px}
+.activity-empty{display:none}.activity-empty.visible{display:block}
+@media(max-width:700px){
+  main.shell{width:calc(100% - 32px)}.activity-card h3{font-size:29px}.workshop-subtitle{font-size:16px}
+  .workshop-description{grid-template-columns:1fr;gap:14px}.activity-gallery{margin-top:30px}.gallery-feature{height:340px}
+  .gallery-thumbnails{display:flex;overflow-x:auto;gap:9px;scrollbar-width:thin;padding:3px 3px 9px;scroll-snap-type:x proximity}
+  .gallery-thumb{flex:0 0 80px;scroll-snap-align:start}
+  .gallery-viewer{padding:54px 8px 24px}.gallery-viewer[open]{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}
+  .gallery-viewer button{width:30px;height:30px;font-size:24px}.gallery-viewer .viewer-close{right:12px;top:12px}
+}
+@media(max-width:440px){.gallery-feature{height:270px}.gallery-caption{gap:12px}.gallery-prev{left:9px}.gallery-next{right:9px}.gallery-step{width:30px;height:30px}.gallery-enlarge{right:10px;top:10px}}
+@media(prefers-reduced-motion:reduce){.gallery-thumb,.workshop-resource{transition:none}}
