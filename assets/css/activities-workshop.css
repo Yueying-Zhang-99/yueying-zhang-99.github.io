@@ -1,6 +1,7 @@
 main.shell{width:min(1080px,calc(100% - 40px))}
 .activity-filter-panel,.activity-year>h2{display:none}
 .activity-year{margin:0;padding:0;border:0}
+.activity-year+.activity-year{margin-top:28px}
 .activity-list{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .activity-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:36px;min-width:0;padding:24px 0;border-top:1px solid #e0e7e5}
 .activity-card[hidden],.activity-year[hidden]{display:none!important}
@@ -24,6 +25,11 @@ main.shell{width:min(1080px,calc(100% - 40px))}
 .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .15s}
 .gallery-photo.preview-city img{object-position:center 38%}
 .gallery-photo:hover img{opacity:.85}
+.gallery-preview-four{grid-template-columns:1fr 1fr}
+.nyush-presentation img{object-position:left bottom}
+.nyush-discussion img{object-position:center 38%}
+.nyush-group img{object-position:center 65%}
+.nyush-research img{object-fit:contain;background:#fafafa}
 .workshop-resource:focus-visible,.gallery-photo:focus-visible{outline:2px solid #176d74;outline-offset:3px}
 .gallery-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:50px 64px 30px;border:0;background:#101817f5;color:white;box-sizing:border-box}
 .gallery-viewer:not([open]){display:none}.gallery-viewer[open]{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:16px}.gallery-viewer::backdrop{background:#101817}
